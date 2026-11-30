@@ -2,9 +2,17 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tudorlane/tudorlane-mcp)
 
-Pay-per-event tools built on official and public data, for AI agents and people. The caller uses their own [Apify](https://apify.com) account (OAuth or API token). Tudor Lane does not see that token. There is no subscription: each tool charges a small amount per result on Apify.
+82 pay-per-event tools on official and public data, for AI agents and people. Connect through [Apify's MCP server](https://mcp.apify.com) with your own [Apify](https://apify.com) account (OAuth or API token). Tudor Lane does not see that token. There is no subscription: each tool charges a small amount per result.
 
-This repository is a **catalogue**, not a server we host. Each bundle below is a configured view of Apify's hosted MCP server at `https://mcp.apify.com`.
+This repository is a **catalogue**, not a server we host. Each bundle below is a configured view of `https://mcp.apify.com`.
+
+The official MCP Registry listing was published on 20 November 2026 as `io.github.TudorLane/tudorlane-*` (twelve bundles, for example [`io.github.TudorLane/tudorlane-kyb`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.TudorLane/tudorlane-kyb)). It is also listed on [mcpservers.org](https://mcpservers.org/servers/tudorlane/tudorlane-mcp).
+
+## Best starting points
+
+1. **UK company and KYB checks** — start with [`supplier-check`](https://apify.com/tudorlane/supplier-check), which combines a Companies House lookup, sanctions screening and website risk in one call. Add `uk-company-check`, `sanctions-screening` and `business-id-check` (VAT, IBAN, LEI and EORI) for a fuller check.
+2. **Leads and contact research** — use `website-contact-details`, `email-verify` and `lead-enrichment` to find and check emails, phones and company details from a website or name.
+3. **Ongoing watches** — use `uk-company-watch` and `sanctions-watchlist` (and `uk-new-companies-watch` for new incorporations) to get alerts when a company, a sanctions list, or a new filing changes.
 
 ## How to connect
 
@@ -505,6 +513,10 @@ The bundles above are short lists (5–12 tools) so they fit in an agent's conte
 
 Before you call any Apify Actor (ours or someone else's), you can score it with [`tudorlane/actor-trust-check`](https://apify.com/tudorlane/actor-trust-check).
 
-## Publishing these bundles to the official MCP Registry
+## Official MCP Registry
 
-This repo is ready to publish, but it has **not** been published yet. See [RICHARD_STEPS.md](RICHARD_STEPS.md) for the exact clicks. Before you publish, replace `TudorLane` in every `server.json` and in this README's repository URLs with your GitHub username.
+Published 20 November 2026. All twelve bundles are live under `io.github.TudorLane/tudorlane-*`, for example `io.github.TudorLane/tudorlane-kyb`. Metadata for each bundle is in the matching folder's `server.json`.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
