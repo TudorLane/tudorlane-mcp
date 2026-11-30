@@ -6,13 +6,28 @@
 
 This repository is a **catalogue**, not a server we host. Each bundle below is a configured view of `https://mcp.apify.com`.
 
-The official MCP Registry listing was published on 20 November 2026 as `io.github.TudorLane/tudorlane-*` (twelve bundles, for example [`io.github.TudorLane/tudorlane-kyb`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.TudorLane/tudorlane-kyb)). It is also listed on [mcpservers.org](https://mcpservers.org/servers/tudorlane/tudorlane-mcp).
+The official MCP Registry listing was published on 20 November 2026 as `io.github.TudorLane/tudorlane-*` (twelve themed bundles, for example [`io.github.TudorLane/tudorlane-kyb`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.TudorLane/tudorlane-kyb)). This repo also has a four-tool [UK KYB starter](#uk-kyb-starter-four-tools). The catalogue is listed on [mcpservers.org](https://mcpservers.org/servers/tudorlane/tudorlane-mcp).
 
 ## Best starting points
 
-1. **UK company and KYB checks** — start with [`supplier-check`](https://apify.com/tudorlane/supplier-check), which combines a Companies House lookup, sanctions screening and website risk in one call. Add `uk-company-check`, `sanctions-screening` and `business-id-check` (VAT, IBAN, LEI and EORI) for a fuller check.
+1. **UK company and KYB checks** — start with the [UK KYB starter](#uk-kyb-starter-four-tools), led by [`supplier-check`](https://apify.com/tudorlane/supplier-check) (Companies House, sanctions and website risk in one call). Add `uk-company-check`, `sanctions-screening` and `business-id-check` (VAT, IBAN, LEI and EORI) for a fuller check.
 2. **Leads and contact research** — use `website-contact-details`, `email-verify` and `lead-enrichment` to find and check emails, phones and company details from a website or name.
 3. **Ongoing watches** — use `uk-company-watch` and `sanctions-watchlist` (and `uk-new-companies-watch` for new incorporations) to get alerts when a company, a sanctions list, or a new filing changes.
+
+## UK KYB starter (four tools)
+
+A short starter set for checking a UK company or supplier: one combined KYB call, a full Companies House lookup, sanctions lists, and VAT/LEI/IBAN/EORI checks.
+
+`https://mcp.apify.com/?tools=tudorlane/supplier-check,tudorlane/uk-company-check,tudorlane/sanctions-screening,tudorlane/business-id-check`
+
+Registry metadata: `uk-kyb-starter/server.json`
+
+- [Supplier Check API: UK KYB, Sanctions & Website Risk](https://apify.com/tudorlane/supplier-check) — `tudorlane/supplier-check`
+- [Companies House API: UK Company Check & KYB Risk](https://apify.com/tudorlane/uk-company-check) — `tudorlane/uk-company-check`
+- [OFAC Sanctions Screening: SDN, UK, EU and UN Lists](https://apify.com/tudorlane/sanctions-screening) — `tudorlane/sanctions-screening`
+- [VAT Number Validation: EU VIES, IBAN, LEI & EORI Check](https://apify.com/tudorlane/business-id-check) — `tudorlane/business-id-check`
+
+Start with `supplier-check` when you have a company number or name and want a single risk summary. Use the other three when you need the full filing, a named sanctions screen, or a VAT/LEI/IBAN check. The full 13-tool [KYB and compliance](#kyb-and-compliance) bundle is listed with the other themed sets below.
 
 ## How to connect
 
@@ -22,19 +37,19 @@ In your MCP client, add a server with:
 - **URL:** one of the bundle URLs below, or `https://mcp.apify.com?tools=search-actors,fetch-actor-details,call-actor` to search the whole Store
 - **Auth:** Apify OAuth, or a Bearer token (`Authorization: Bearer <APIFY_TOKEN>`)
 
-Example Cursor / Claude config for the KYB bundle:
+Example Cursor / Claude config for the UK KYB starter:
 
 ```json
 {
   "mcpServers": {
-    "tudorlane-kyb": {
-      "url": "https://mcp.apify.com/?tools=tudorlane/uk-company-check,tudorlane/sanctions-screening,tudorlane/business-id-check,tudorlane/supplier-check,tudorlane/us-company-filings,tudorlane/lei-lookup,tudorlane/website-due-diligence,tudorlane/actor-trust-check,tudorlane/website-safety-check,tudorlane/signup-check,tudorlane/sanctions-watchlist,tudorlane/latam-id-check,tudorlane/adverse-media-watch"
+    "tudorlane-uk-kyb-starter": {
+      "url": "https://mcp.apify.com/?tools=tudorlane/supplier-check,tudorlane/uk-company-check,tudorlane/sanctions-screening,tudorlane/business-id-check"
     }
   }
 }
 ```
 
-Replace the URL with another bundle if you need a different job.
+Replace the URL with another bundle if you need a different job, including the full KYB and compliance set below.
 
 ## Bundles
 
@@ -515,7 +530,9 @@ Before you call any Apify Actor (ours or someone else's), you can score it with 
 
 ## Official MCP Registry
 
-Published 20 November 2026. All twelve bundles are live under `io.github.TudorLane/tudorlane-*`, for example `io.github.TudorLane/tudorlane-kyb`. Metadata for each bundle is in the matching folder's `server.json`.
+Published 20 November 2026. The twelve themed bundles are live under `io.github.TudorLane/tudorlane-*`, for example `io.github.TudorLane/tudorlane-kyb`. Metadata for each bundle is in the matching folder's `server.json`.
+
+The UK KYB starter metadata is in `uk-kyb-starter/server.json` (registry name `io.github.TudorLane/tudorlane-uk-kyb-starter`). It is in this repository; it has not yet been published to the official MCP Registry.
 
 ## Licence
 

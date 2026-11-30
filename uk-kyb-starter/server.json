@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.TudorLane/tudorlane-uk-kyb-starter",
+  "title": "Tudor Lane UK KYB Starter (via Apify)",
+  "description": "UK supplier KYB, Companies House, sanctions and VAT/LEI/IBAN/EORI, via Apify.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/TudorLane/tudorlane-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=tudorlane/supplier-check,tudorlane/uk-company-check,tudorlane/sanctions-screening,tudorlane/business-id-check"
+    }
+  ]
+}
